@@ -1,0 +1,74 @@
+{
+    "name": "abdur-rahaman/laravel-bd-payment",
+    "description": "Universal Laravel Payment Gateway Package for Bangladesh - bKash, Nagad, SSLCommerz, ShurjoPay, AamarPay, PayStation, EPS, PortPos",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "laravel",
+        "payment",
+        "gateway",
+        "bangladesh",
+        "bkash",
+        "nagad",
+        "sslcommerz",
+        "shurjopay",
+        "aamarpay",
+        "paystation",
+        "eps",
+        "portpos"
+    ],
+    "authors": [
+        {
+            "name": "Abdurrahaman",
+            "email": "hello@abdurrahaman.dev"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "illuminate/support": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/http": "^10.0|^11.0|^12.0|^13.0",
+        "illuminate/contracts": "^10.0|^11.0|^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^8.0|^9.0|^10.0",
+        "pestphp/pest": "^2.0|^3.0",
+        "pestphp/pest-plugin-laravel": "^2.0|^3.0",
+        "mockery/mockery": "^1.6"
+    },
+    "autoload": {
+        "psr-4": {
+            "Abdurrahaman\\PaymentGateway\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Abdurrahaman\\PaymentGateway\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Abdurrahaman\\PaymentGateway\\PaymentGatewayServiceProvider"
+            ],
+            "aliases": {
+                "Payment": "Abdurrahaman\\PaymentGateway\\Facades\\Payment",
+                "Bkash": "Abdurrahaman\\PaymentGateway\\Facades\\Bkash",
+                "Nagad": "Abdurrahaman\\PaymentGateway\\Facades\\Nagad",
+                "SSLCommerz": "Abdurrahaman\\PaymentGateway\\Facades\\SSLCommerz",
+                "ShurjoPay": "Abdurrahaman\\PaymentGateway\\Facades\\ShurjoPay",
+                "AamarPay": "Abdurrahaman\\PaymentGateway\\Facades\\AamarPay",
+                "PayStation": "Abdurrahaman\\PaymentGateway\\Facades\\PayStation",
+                "EPS": "Abdurrahaman\\PaymentGateway\\Facades\\EPS",
+                "PortPos": "Abdurrahaman\\PaymentGateway\\Facades\\PortPos"
+            }
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    }
+}

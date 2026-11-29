@@ -1,0 +1,12 @@
+/vendor
+/node_modules
+.env
+.env.backup
+.phpunit.result.cache
+.phpunit.cache
+.idea
+.vscode
+*.log
+composer.lock
+.php-cs-fixer.cache
+coverage
