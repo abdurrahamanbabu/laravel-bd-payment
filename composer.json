@@ -1,8 +1,9 @@
 {
-    "name": "abdur-rahaman/laravel-bd-payment",
+    "name": "abdurrahaman/laravel-bd-payment",
     "description": "Universal Laravel Payment Gateway Package for Bangladesh - bKash, Nagad, SSLCommerz, ShurjoPay, AamarPay, PayStation, EPS, PortPos",
     "type": "library",
     "license": "MIT",
+    "version": "1.5",
     "keywords": [
         "laravel",
         "payment",
@@ -19,7 +20,7 @@
     ],
     "authors": [
         {
-            "name": "Abdurrahaman",
+            "name": "Md Abdur Rahaman",
             "email": "abdur.babu84@gmail.com"
         }
     ],

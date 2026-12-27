@@ -2,7 +2,7 @@
 
 **Universal Laravel package** for integrating major Bangladeshi payment gateways through one consistent API.
 
-**Package:** `abdur-rahaman/laravel-bd-payment`  
+**Package:** `abdurrahaman/laravel-bd-payment`  
 **Namespace:** `Abdurrahaman\PaymentGateway`  
 **License:** MIT  
 **PHP:** 8.2+  
@@ -10,16 +10,16 @@
 
 ## Supported Gateways
 
-| Gateway    | Pay | Verify | Refund | Status       |
-| ---------- | --- | ------ | ------ | ------------ |
-| bKash      | ✅  | ✅     | ✅     | Production   |
-| Nagad      | ✅  | ✅     | ⚠️     | Production\* |
-| SSLCommerz | ✅  | ✅     | ⚠️     | Production   |
-| ShurjoPay  | ✅  | ✅     | ⚠️     | Production   |
-| AamarPay   | ✅  | ✅     | ⚠️     | Production   |
-| PayStation | ✅  | ✅     | ⚠️     | Production\* |
-| EPS        | ✅  | ✅     | ⚠️     | Production\* |
-| PortPos    | ✅  | ✅     | ⚠️     | Production\* |
+| Gateway     | Pay | Verify | Refund | Status        |
+|-------------|-----|--------|--------|---------------|
+| bKash       | ✅  | ✅     | ✅     | Production    |
+| Nagad       | ✅  | ✅     | ⚠️     | Production*   |
+| SSLCommerz  | ✅  | ✅     | ⚠️     | Production    |
+| ShurjoPay   | ✅  | ✅     | ⚠️     | Production    |
+| AamarPay    | ✅  | ✅     | ⚠️     | Production    |
+| PayStation  | ✅  | ✅     | ⚠️     | Production*   |
+| EPS         | ✅  | ✅     | ⚠️     | Production*   |
+| PortPos     | ✅  | ✅     | ⚠️     | Production*   |
 
 \* Implement against official docs; endpoint paths may need adjustment after merchant onboarding. Always verify with sandbox credentials.
 
@@ -38,7 +38,7 @@
 ## Installation
 
 ```bash
-composer require abdur-rahaman/laravel-bd-payment
+composer require abdurrahaman/laravel-bd-payment
 ```
 
 Publish config:

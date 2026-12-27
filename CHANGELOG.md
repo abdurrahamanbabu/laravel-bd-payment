@@ -6,7 +6,7 @@ All notable changes to this project will be documented in this file.
 
 ### Added
 
-- Initial release of `abdur-rahaman/laravel-bd-payment`
+- Initial release of `abdurrahaman/laravel-bd-payment`
 - Unified `PaymentGatewayInterface` with `pay()`, `verify()`, `refund()`
 - Normalized `PaymentResponse` class
 - Gateways: bKash, Nagad, SSLCommerz, ShurjoPay, AamarPay, PayStation, EPS, PortPos

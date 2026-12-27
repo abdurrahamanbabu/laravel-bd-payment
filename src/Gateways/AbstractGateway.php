@@ -58,7 +58,8 @@ abstract class AbstractGateway implements PaymentGatewayInterface
 
     protected function http(): PendingRequest
     {
-        return Http::timeout((int) ($this->config['timeout'] ?? 30))
+        return Http::timeout((int) ($this->config['timeout'] ?? 60))
+            ->connectTimeout((int) ($this->config['connect_timeout'] ?? 15))
             ->acceptJson()
             ->withOptions([
                 'verify' => ! $this->isSandbox() || ($this->config['verify_ssl'] ?? true),

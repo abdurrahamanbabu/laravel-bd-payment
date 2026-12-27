@@ -58,10 +58,32 @@ class AamarPayGateway extends AbstractGateway
             'type' => 'json',
         ];
 
-        $response = $this->http()
-            ->post($this->baseUrl().'/jsonpost.php', $payload);
+        try {
+            $response = $this->http()
+                ->timeout((int) ($this->getConfig('timeout') ?? 60))
+                ->asJson()
+                ->post($this->baseUrl().'/jsonpost.php', $payload);
+        } catch (\Illuminate\Http\Client\ConnectionException $e) {
+            $this->log('error', 'AamarPay connection failed', [
+                'url' => $this->baseUrl().'/jsonpost.php',
+                'message' => $e->getMessage(),
+            ]);
+
+            return PaymentResponse::failure(
+                gateway: $this->getName(),
+                message: 'Could not connect to AamarPay ('.$this->baseUrl().'). Check server outbound HTTPS access to sandbox.aamarpay.com / secure.aamarpay.com, DNS, and firewall rules. Original: '.$e->getMessage(),
+                orderId: (string) $data['order_id'],
+                data: ['exception' => 'ConnectionException'],
+            );
+        }
 
         $body = $response->json() ?? [];
+
+        // Some responses may come as string JSON
+        if (is_string($body)) {
+            $decoded = json_decode($body, true);
+            $body = is_array($decoded) ? $decoded : [];
+        }
 
         $paymentUrl = $body['payment_url'] ?? null;
         $result = $body['result'] ?? null;
@@ -71,7 +93,7 @@ class AamarPayGateway extends AbstractGateway
                 gateway: $this->getName(),
                 message: $body['reason'] ?? $body['message'] ?? 'Failed to initiate AamarPay payment',
                 orderId: (string) $data['order_id'],
-                data: $body,
+                data: is_array($body) ? $body : [],
             );
         }
 

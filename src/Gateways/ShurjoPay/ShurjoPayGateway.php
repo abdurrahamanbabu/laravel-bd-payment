@@ -70,6 +70,48 @@ class ShurjoPayGateway extends AbstractGateway
             $payload['customer_email'] = $data['customer_email'];
         }
 
+        // Optional customer / shipping fields
+        foreach ([
+            'customer_state',
+            'customer_country',
+            'shipping_address',
+            'shipping_city',
+            'shipping_country',
+            'received_person_name',
+            'shipping_phone_number',
+            'discount_amount',
+            'disc_percent',
+        ] as $optional) {
+            if (array_key_exists($optional, $data) && $data[$optional] !== null && $data[$optional] !== '') {
+                $payload[$optional] = $data[$optional];
+            }
+        }
+
+        // Custom merchant values (returned on verification as value1..value4)
+        foreach (['value1', 'value2', 'value3', 'value4'] as $customKey) {
+            if (array_key_exists($customKey, $data) && $data[$customKey] !== null) {
+                $value = $data[$customKey];
+                // ShurjoPay expects strings; encode arrays/objects as JSON
+                $payload[$customKey] = is_scalar($value) ? (string) $value : json_encode($value);
+            }
+        }
+
+        // Also accept nested "extra" / "custom" map → value1..value4 or arbitrary keys
+        $extra = $data['extra'] ?? $data['custom'] ?? [];
+        if (is_array($extra)) {
+            foreach ($extra as $key => $value) {
+                if (in_array($key, ['value1', 'value2', 'value3', 'value4'], true) || str_starts_with((string) $key, 'value')) {
+                    $payload[$key] = is_scalar($value) ? (string) $value : json_encode($value);
+                }
+            }
+            // If extra is a plain list of up to 4 values without keys
+            if (array_is_list($extra) && $extra !== []) {
+                foreach (array_slice($extra, 0, 4) as $i => $value) {
+                    $payload['value'.($i + 1)] = is_scalar($value) ? (string) $value : json_encode($value);
+                }
+            }
+        }
+
         $response = $this->http()
             ->withToken($token)
             ->asForm()
