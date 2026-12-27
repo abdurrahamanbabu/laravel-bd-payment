@@ -4,6 +4,7 @@
 
 **Package:** `abdurrahaman/laravel-bd-payment`  
 **Namespace:** `Abdurrahaman\PaymentGateway`  
+**Version:** 1.5.0  
 **License:** MIT  
 **PHP:** 8.2+  
 **Laravel:** 10 / 11 / 12 / 13
@@ -98,6 +99,23 @@ $response = Payment::gateway('sslcommerz')->pay([
     'customer_email' => 'jane@example.com',
     'customer_phone' => '018XXXXXXXX',
     'return_url' => route('payment.callback', ['gateway' => 'sslcommerz']),
+]);
+```
+
+### ShurjoPay custom values
+
+```php
+$response = ShurjoPay::pay([
+    'amount' => 500,
+    'order_id' => 'ORDER-1001',
+    'customer_name' => 'John Doe',
+    'customer_phone' => '017XXXXXXXX',
+    'return_url' => route('payment.callback', ['gateway' => 'shurjopay']),
+    'cancel_url' => route('payment.callback', ['gateway' => 'shurjopay']),
+    'value1' => 'vendor-subscription',
+    'value2' => '42',
+    'value3' => 'user-15',
+    // Prefer value1–value3; ShurjoPay may overwrite value4
 ]);
 ```
 
